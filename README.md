@@ -29,6 +29,20 @@ The Uniwork KPI exports are not distributed (personal data). With the two export
     python rev_hor_rand.py                       # random/UCB1/contextual bandit at longer horizons
     python rev_reward.py                         # Table 7: own-accuracy reward, fresh seeds 30000-30029
 
+Second revision (file names follow the table numbers of the revised article):
+
+    python rev2.py thm2|a5|order|fact|pair|state   # Theorem 2 on a common kernel, frequency of (A5), order of the trust update,
+                                                   # factorial design of Table 9, paired Q-learning/bandit comparison, state definition
+    python plot_rev2.py                            # Fig. 7
+
+and, in `real/`:
+
+    python rev2_real.py agents|order   # Table 4 (number of agents at a fixed share of corrupted records), order of the trust update
+
+In all scripts the trust weights are updated first and the averaging step then uses the updated weights (Eq. (1) of the
+revised article); `order='eq'` in `rev2.py` and `rev2_real.py` runs the opposite order for comparison. The state thresholds
+are the constants `KTH` and `CTH` in `rev2.py`.
+
 Note: `rl_sim.py` initializes Q-functions to zero and breaks ties toward the first mode, which locks each agent on the
 first mode in the list. The revised experiments in `rl_rev.py` use optimistic initialization 1/(1-gamma) and random
 tie-breaking (Section 3.4 of the revised article); `rl_rev.py` reproduces the old behaviour with `P=ZERO`.
